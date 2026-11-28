@@ -126,6 +126,13 @@ body {
   color: var(--accent);
 }
 
+.formula-note {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 .history-section h2 {
   font-size: 1rem;
   font-weight: 600;

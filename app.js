@@ -1,5 +1,5 @@
 const WON_MULTIPLIER = 1000;
-const EXCHANGE_RATE = 19500;
+const EXCHANGE_RATE = 19.5;
 const FIXED_FEE = 120000;
 const MAX_HISTORY = 6;
 const STORAGE_KEY = 'krw_vnd_history';
@@ -118,10 +118,7 @@ function renderHistory() {
     const inputSpan = document.createElement('span');
     inputSpan.textContent = `Giá nhập: ${formatNumber(item.inputWon)}`;
 
-    const actualSpan = document.createElement('span');
-    actualSpan.textContent = `Won thực tế: ${formatNumber(item.actualWon)} KRW`;
-
-    meta.append(inputSpan, actualSpan);
+    meta.append(inputSpan);
     li.append(top, meta);
     historyListEl.appendChild(li);
   });
