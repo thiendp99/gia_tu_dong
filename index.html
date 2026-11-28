@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRW to VND Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="container">
+    <section class="calculator-card" aria-label="Công cụ tính giá">
+      <div class="form-group">
+        <label for="productName">Tên sản phẩm</label>
+        <input type="text" id="productName" placeholder="Nhập tên sản phẩm..." autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="wonPrice">Giá Won (nghìn KRW)</label>
+        <input type="number" id="wonPrice" inputmode="decimal" min="0" step="any" placeholder="Ví dụ: 1, 2, 10, 15, 100"
+          autocomplete="off">
+        <p id="inputError" class="error-message" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="result-box">
+        <div class="result-row total-row">
+          <span class="result-label">Tổng giá VND</span>
+          <span id="totalVnd" class="result-value total-value">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section" aria-label="Lịch sử tính giá">
+      <h2>Lịch sử gần nhất</h2>
+      <ul id="historyList" class="history-list">
+        <li class="history-empty">Chưa có sản phẩm nào được lưu.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
