@@ -1,7 +1,7 @@
 const WON_MULTIPLIER = 1000;
 const EXCHANGE_RATE = 19.5;
 const FIXED_FEE = 120000;
-const MAX_HISTORY = 6;
+const MAX_HISTORY = 20;
 const STORAGE_KEY = 'krw_vnd_history';
 
 const productNameInput = document.getElementById('productName');
