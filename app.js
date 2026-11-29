@@ -9,6 +9,8 @@ const wonPriceInput = document.getElementById('wonPrice');
 const inputError = document.getElementById('inputError');
 const totalVndEl = document.getElementById('totalVnd');
 const historyListEl = document.getElementById('historyList');
+const clearFormBtn = document.getElementById('clearFormBtn');
+const clearHistoryBtn = document.getElementById('clearHistoryBtn');
 
 const numberFormatter = new Intl.NumberFormat('vi-VN');
 
@@ -86,6 +88,7 @@ function saveHistory(items) {
 function renderHistory() {
   const history = loadHistory();
   historyListEl.innerHTML = '';
+  clearHistoryBtn.hidden = history.length === 0;
 
   if (history.length === 0) {
     const emptyItem = document.createElement('li');
@@ -95,9 +98,17 @@ function renderHistory() {
     return;
   }
 
-  history.forEach((item) => {
+  history.forEach((item, index) => {
     const li = document.createElement('li');
     li.className = 'history-item';
+    li.title = 'Bấm để nạp lại sản phẩm này';
+    li.addEventListener('click', () => {
+      productNameInput.value = item.name === 'Sản phẩm chưa đặt tên' ? '' : item.name;
+      wonPriceInput.value = item.inputWon;
+      lastSavedSignature = `${item.name}|${item.inputWon}`;
+      updateCalculation();
+      wonPriceInput.focus();
+    });
 
     const top = document.createElement('div');
     top.className = 'history-top';
@@ -106,11 +117,27 @@ function renderHistory() {
     name.className = 'history-name';
     name.textContent = item.name;
 
+    const right = document.createElement('div');
+    right.className = 'history-right';
+
     const vnd = document.createElement('span');
     vnd.className = 'history-vnd';
     vnd.textContent = `${formatNumber(item.totalVnd)} VND`;
 
-    top.append(name, vnd);
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'history-delete-btn';
+    deleteBtn.setAttribute('aria-label', `Xóa ${item.name}`);
+    deleteBtn.textContent = '×';
+    deleteBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const updated = loadHistory().filter((_, i) => i !== index);
+      saveHistory(updated);
+      renderHistory();
+    });
+
+    right.append(vnd, deleteBtn);
+    top.append(name, right);
 
     const meta = document.createElement('div');
     meta.className = 'history-meta';
@@ -169,6 +196,20 @@ wonPriceInput.addEventListener('blur', () => {
 
 productNameInput.addEventListener('input', () => {
   lastSavedSignature = null;
+});
+
+clearFormBtn.addEventListener('click', () => {
+  productNameInput.value = '';
+  wonPriceInput.value = '';
+  lastSavedSignature = null;
+  inputError.textContent = '';
+  resetResultDisplay();
+  productNameInput.focus();
+});
+
+clearHistoryBtn.addEventListener('click', () => {
+  saveHistory([]);
+  renderHistory();
 });
 
 renderHistory();

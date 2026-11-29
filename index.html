@@ -18,8 +18,11 @@
 
       <div class="form-group">
         <label for="wonPrice">Giá Won (nghìn KRW)</label>
-        <input type="number" id="wonPrice" inputmode="decimal" min="0" step="any" placeholder="Ví dụ: 1, 2, 10, 15, 100"
-          autocomplete="off">
+        <div class="input-with-suffix">
+          <input type="number" id="wonPrice" inputmode="decimal" min="0" step="any" placeholder="Ví dụ: 1, 2, 10, 15, 100"
+            autocomplete="off">
+          <span class="input-suffix">× 1.000 KRW</span>
+        </div>
         <p id="inputError" class="error-message" role="alert" aria-live="polite"></p>
       </div>
 
@@ -30,13 +33,22 @@
         </div>
       </div>
 
+      <button type="button" id="clearFormBtn" class="clear-form-btn">
+        Nhập sản phẩm mới
+      </button>
+
       <p class="formula-note">
         Công thức: (Giá nhập × 1.000 × 19,5) + 120.000 VND
       </p>
     </section>
 
     <section class="history-section" aria-label="Lịch sử tính giá">
-      <h2>Lịch sử gần nhất</h2>
+      <div class="history-header">
+        <h2>Lịch sử gần nhất</h2>
+        <button type="button" id="clearHistoryBtn" class="clear-history-btn" hidden>
+          Xóa tất cả
+        </button>
+      </div>
       <ul id="historyList" class="history-list">
         <li class="history-empty">Chưa có sản phẩm nào được lưu.</li>
       </ul>
